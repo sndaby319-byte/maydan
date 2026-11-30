@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F5E45">
+<title>اختبار: كتاب العلم</title>
+<style>
+:root{--g:#1F5E45;--g2:#2E7A5B;--bg:#F4F2EC;--card:#FFFFFF;--ink:#1D2520;--muted:#5E6A62;--line:#DCE3DC;--ok:#1F7A4D;--okbg:#E4F3EA;--bad:#B23A2E;--badbg:#FBE9E6;--gold:#B0862E}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1512;--card:#17201B;--ink:#ECEFE9;--muted:#A4B0A7;--line:#2A3630;--ok:#6FCB98;--okbg:#173225;--bad:#F08A7A;--badbg:#3A1E1A;--g2:#6FBF8E}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic","Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.75;padding:16px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+main{max-width:720px;margin:0 auto}
+header{background:var(--g);color:#fff;border-radius:20px;padding:22px 18px;text-align:center}
+header h1{margin:0;font-size:30px;line-height:1.3}
+header p{margin:6px 0 0;opacity:.9;font-size:15px}
+.bar{display:flex;align-items:center;gap:10px;margin:14px 0}
+.bar .track{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar .track i{display:block;height:100%;width:0;background:var(--g2);transition:width .3s}
+.bar b{font-size:15px;color:var(--muted);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.start label{display:block;font-weight:700;margin-bottom:8px}
+input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:19px;border:0;border-radius:14px;padding:14px;margin-top:14px;background:var(--g);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--g2);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.qn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;font-size:16px;margin-left:8px;flex:none}
+.qh{display:flex;align-items:flex-start;font-weight:700;font-size:19px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:right;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt span.l{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--g2);color:var(--g2);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok span.l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad span.l{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:var(--ink);border-right:4px solid var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--ink);border-right:4px solid var(--bad)}
+.fb b{display:block;margin-bottom:4px}
+.fb small{color:var(--muted)}
+.res{text-align:center}
+.res .big{font-size:58px;font-weight:800;color:var(--g2);line-height:1.2}
+.res .msg{font-size:20px;font-weight:700;margin-top:6px}
+.rev{margin-top:12px;display:grid;gap:8px;text-align:right}
+.rev div{padding:10px 12px;border-radius:12px;font-size:15px;border:1px solid var(--line)}
+.rev .y{background:var(--okbg)}.rev .n{background:var(--badbg)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <h1>اختبار: كتاب العلم</h1>
+  <p>من «المنهل الجاري» – الجزء الرابع · الصفحات ٣٣٧–٣٤٦ · مستوى: متوسط إلى صعب</p>
+ </header>
+ <div id="app"></div>
+ <footer>عشرة أسئلة · الدرجة من ١٠</footer>
+</main>
+<script>
+const Q=[
+ {q:"لماذا قال أنس رضي الله عنه: «لأحدثنكم حديثاً لا يحدثكموه أحد بعدي»؟",o:["لأنه كان أكثر الصحابة رواية للحديث","لأنه كان آخر من مات بالبصرة من الصحابة","لأنه انفرد بسماع هذا الحديث دون غيره","لأنه كان آخر الصحابة موتاً على الإطلاق"],a:1,e:"عرف أنس أنه لم يبق أحد ممن سمع من النبي ﷺ غيره؛ لأنه كان آخر من مات بالبصرة من الصحابة.",p:"٣٣٧"},
+ {q:"خُصّت الأمور الخمسة في الحديث بالذكر لإشعارها باختلال الضروريات، فما الذي تُخِلّ به «كثرة الفتن»؟",o:["الدين والعقل","النسب والعرض","العقل والمال","النفس والمال"],a:3,e:"رفع العلم يخل بالدين، وشرب الخمر بالعقل، والزنى بالنسب، وكثرة الفتن تخل بالنفس والمال.",p:"٣٣٩"},
+ {q:"ما الذي استظهره ابن حجر في سبب كثرة النساء آخر الزمان؟",o:["أنها علامة محضة بأن يُقدِّر الله أن يقلّ المولود من الذكور ويكثر من الإناث","أن الفتن تكثر فيكثر القتل في الرجال لأنهم أهل الحرب","أنها إشارة إلى كثرة الفتوح فتكثر السبايا","أنها بسبب كثرة هجرة الرجال إلى الثغور"],a:0,e:"الظاهر عنده أنها علامة محضة لا لسبب آخر، وتعقّب قول أبي عبد الملك بأن حديث أبي موسى صرّح بالعلة: «من قلة الرجال».",p:"٣٣٨"},
+ {q:"ما القول الذي ذكره النووي تبعاً لعياض في معنى «يتقارب الزمان»، ووصفوه بأنه أظهر وأوفق لبقية الأحاديث؟",o:["أن الليل والنهار يتساويان فلا يظهر بينهما تفاوت","تقارب صدور الدول فلا تطول مدة أحد لكثرة الفتن","أن المراد بقِصَره عدمُ البركة فيه","تقارب أهل الزمان في الشر وعدم الخير"],a:2,e:"قالوا: المراد بقصره عدم البركة فيه، حتى يصير اليوم مثلاً بقدر الانتفاع بالساعة الواحدة.",p:"٣٤٠"},
+ {q:"ذكر ابن أبي جمرة أن قِصَر الزمان قد يكون حسياً أو معنوياً، فما حكمه على كل منهما؟",o:["الحسي ظهر منذ زمن، والمعنوي لم يظهر بعد","المعنوي ظهر منذ مدة، والحسي لم يظهر بعد ولعله قرب قيام الساعة","كلاهما ظهر في زمن الصحابة","كلاهما لا يقع إلا عند قيام الساعة"],a:1,e:"الحسي لم يظهر بعد ولعله من الأمور التي تكون قرب الساعة، وأما المعنوي فله مدة منذ ظهر، يعرفه أهل العلم الديني.",p:"٣٤٠"},
+ {q:"ما الفرق بين الشُّحّ والبخل كما ذكره الشارح عند قوله: «ويُلقى الشح»؟",o:["الشح أخص من البخل؛ فهو بخل مع حرص","الشح أعم من البخل؛ فيشمل المال وغيره","هما بمعنى واحد لا فرق بينهما","الشح منع الواجب خاصة، والبخل منع المستحب"],a:0,e:"الشح أخص من البخل، فإنه بخل مع حرص، وليس المراد وجود أصل الشح لأنه لم يزل موجوداً.",p:"٣٤١"},
+ {q:"ذكر ابن حجر أنه قد مضى من الوقت الذي قال فيه ابن بطال: «جميع ما تضمنه هذا الحديث من الأشراط قد رأيناها» نحوُ:",o:["مئة وخمسين سنة","مئتين وخمسين سنة","أربع مئة سنة","ثلاث مئة وخمسين سنة"],a:3,e:"قال: وقد مضى من الوقت الذي قال فيه ابن بطال ما قال نحو ثلاث مئة وخمسين سنة، والصفات المذكورة في ازدياد.",p:"٣٤٢"},
+ {q:"استُدلّ بحديث «إن الله لا يقبض العلم انتزاعاً...» على جواز خلوّ الزمان عن مجتهد، فمن القائل بذلك ومن المخالف؟",o:["قول أكثر الحنابلة، خلافاً للجمهور","قول الجمهور، خلافاً لأكثر الشافعية","قول الجمهور، خلافاً لأكثر الحنابلة وبعضٍ من غيرهم","قول المالكية، خلافاً للحنفية"],a:2,e:"وهو قول الجمهور، خلافاً لأكثر الحنابلة وبعضٍ من غيرهم؛ لأنه صريح في رفع العلم بقبض العلماء.",p:"٣٤٣"},
+ {q:"إذا دار الأمر في تولية الحكم بين العالم الفاسق والجاهل العفيف، فأيهما أولى عند الشارح؟ ولماذا؟",o:["الجاهل العفيف؛ لأن ورعه يمنعه من الحكم بغير علم فيحمله على البحث والسؤال","العالم الفاسق؛ لأن العلم شرط في القضاء والفسق لا يمنعه","لا يُولّى أحدهما مطلقاً لتعارض المفسدتين","العالم الفاسق؛ لأن ترئيس الجاهل منهي عنه بنص الحديث"],a:0,e:"الجاهل العفيف أولى؛ لأن ورعه يمنعه عن الحكم بغير علم، فيحمله على البحث والسؤال.",p:"٣٤٣"},
+ {q:"من القائل بكُفر من تعمّد الكذب على النبي ﷺ، ومن ضعّف قوله؟",o:["إمام الحرمين، وضعّفه أبوه أبو محمد الجويني","الشيخ أبو محمد الجويني، وضعّفه ابنه إمام الحرمين ومن بعده","الكرامية، وضعّفهم الجمهور","ابن بطال، وضعّفه القرطبي في «المفهم»"],a:1,e:"قال به الشيخ أبو محمد الجويني، لكن ضعّفه ابنه إمام الحرمين ومن بعده، والجمهور على أنه لا يكفر إلا إذا اعتقد حلّ ذلك.",p:"٣٤٥"}
+];
+const L=["أ","ب","ج","د"],AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const app=document.getElementById("app");
+let name="",i=0,score=0,picks=[];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function start(){
+ app.innerHTML='<div class="card start"><label for="nm">الاسم</label><input id="nm" autocomplete="name" placeholder="اكتب اسمك"><button class="btn" id="go">ابدأ الاختبار</button></div>';
+ const nm=document.getElementById("nm");
+ document.getElementById("go").onclick=()=>{name=nm.value.trim();i=0;score=0;picks=[];ask()};
+ nm.onkeydown=e=>{if(e.key==="Enter")document.getElementById("go").click()};
+}
+function ask(){
+ const x=Q[i];
+ app.innerHTML='<div class="bar"><div class="track"><i style="width:'+(i/Q.length*100)+'%"></i></div><b>السؤال '+AR(i+1)+' من '+AR(Q.length)+'</b></div>'+
+  '<div class="card"><div class="qh"><span class="qn">'+AR(i+1)+'</span><span>'+esc(x.q)+'</span></div>'+
+  '<div class="opts">'+x.o.map((t,k)=>'<button class="opt" data-k="'+k+'"><span class="l">'+L[k]+'</span><span>'+esc(t)+'</span></button>').join("")+'</div>'+
+  '<div class="fb" id="fb"></div><button class="btn" id="nx" disabled>'+(i<Q.length-1?'السؤال التالي':'عرض النتيجة')+'</button></div>';
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+ document.getElementById("nx").onclick=()=>{i++;i<Q.length?ask():result()};
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function choose(k){
+ const x=Q[i],ok=k===x.a,bs=app.querySelectorAll(".opt");
+ bs.forEach((b,j)=>{b.disabled=true;if(j===x.a)b.classList.add("ok");else if(j===k)b.classList.add("bad")});
+ if(ok)score++;picks[i]=k;
+ const fb=document.getElementById("fb");
+ fb.className="fb show "+(ok?"ok":"bad");
+ fb.innerHTML='<b>'+(ok?'إجابة صحيحة ✔':'الإجابة الصحيحة: ('+L[x.a]+')')+'</b>'+esc(x.e)+'<br><small>الصفحة '+x.p+'</small>';
+ document.getElementById("nx").disabled=false;
+}
+function result(){
+ const pct=score/Q.length,msg=pct===1?'ممتاز! أحسنت، بارك الله فيك':pct>=.8?'أحسنت، نتيجة عالية':pct>=.6?'جيد، راجع الأسئلة التي أخطأت فيها':'تحتاج إلى مراجعة الصفحات مرة أخرى';
+ app.innerHTML='<div class="card res">'+(name?'<div>'+esc(name)+'</div>':'')+'<div class="big">'+AR(score)+' / '+AR(Q.length)+'</div><div class="msg">'+msg+'</div>'+
+  '<div class="rev">'+Q.map((x,j)=>{const y=picks[j]===x.a;return '<div class="'+(y?'y':'n')+'">'+AR(j+1)+'. '+(y?'✔ ':'✘ ')+'الإجابة: ('+L[x.a]+') '+esc(x.o[x.a])+(y?'':' — اخترت ('+L[picks[j]]+')')+'</div>'}).join("")+'</div>'+
+  '<button class="btn" id="again">أعد الاختبار</button></div>';
+ document.getElementById("again").onclick=start;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+start();
+</script>
+</body>
+</html>
