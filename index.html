@@ -786,6 +786,9 @@ input,select,textarea{font-size:16px!important}
 .wh-go[disabled]{opacity:.5;cursor:default}
 .wh-res{text-align:center;margin:14px 0 4px;min-height:70px}.wh-res small{display:block;color:var(--muted);font-weight:700}.wh-res b{display:block;font-family:var(--display);font-size:clamp(30px,8vw,46px);color:var(--ink);animation:bounceIn .5s}
 
+.wh-hal{margin:10px 0}.wh-hal summary{cursor:pointer;font-weight:800;color:var(--ink);padding:8px 0}.wh-hal textarea{width:100%;box-sizing:border-box;font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.wh-st{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}.wh-s{padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--muted);font:inherit;font-weight:800;cursor:pointer}.wh-s.on{background:#22B060;border-color:#22B060;color:#fff}
+.wh-tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}.wh-tb{border-radius:16px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--paper));padding:10px 12px;display:flex;flex-direction:column;gap:4px}.wh-tb b{font-family:var(--display);color:var(--c);font-size:18px}.wh-tb span{font-weight:800;color:var(--ink)}.wh-tb i{color:var(--muted)}
 .wh-teams{display:flex;flex-wrap:wrap;gap:8px}.wh-t{padding:9px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--c) 35%,var(--line));background:var(--paper);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
 .wh-t.on{background:var(--c);border-color:var(--c);color:#fff}.wh-t small{font-family:var(--num);opacity:.8;font-weight:700}
 
@@ -2718,22 +2721,31 @@ MIL.init();
 // ===== عجلة الأسماء
 const WHEEL={el:null,ang:0,spinning:false,win:null,
  COL:['#FFB400','#FF6B4A','#22B060','#3D7BFF','#8C5CFF','#E08E00','#D9472A','#168A48','#2357D6','#6A3BE0'],
- cfg(){const c=Object.assign({src:'stu',custom:'',drop:true,removed:[],teams:null},store.get('wheel')||{});if(/^t\d$/.test(c.src)){c.teams=[+c.src.slice(1)];c.src='stu'}return c},
+ cfg(){const c=Object.assign({src:'stu',custom:'',drop:true,removed:[],teams:null,hal:'',here:null,tk:2,tm:{}},store.get('wheel')||{});if(/^t\d$/.test(c.src)){c.teams=[+c.src.slice(1)];c.src='stu'}return c},
  save(c){store.set('wheel',c)},
  init(){this.el=mkSec('wheel')},
  open(){location.hash='wheel';show('wheel');this.render();this.el.scrollIntoView({behavior:'smooth',block:'start'})},
- all(c){const L=ROS.st().list,K=COMP.K();
+ halL(c){const v=(c.hal||'').split(/\n|،|,/).map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean);return [...new Set(v.length?v:ROS.st().list.map(m=>m.n))]},
+ here(c){const L=this.halL(c);return c.here?L.filter(n=>c.here.includes(n)):L},
+ nT(c){const n=this.here(c).length;return c.tk===0?Math.max(1,Math.ceil(n/2)):c.tk},
+ all(c){const L=ROS.st().list,K=COMP.K();if(c.src==='hal')return this.here(c);
   if(c.src==='stu'){const T=c.teams&&c.teams.length?c.teams:[...Array(K).keys()];const r=L.filter(m=>T.includes(m.g)).map(m=>m.n);return r.length?r:COMP.gs().filter((_,k)=>T.includes(k))}
   if(c.src==='teams')return COMP.gs().slice();
   if(c.src==='custom')return c.custom.split(/\n|،|,/).map(x=>x.trim()).filter(Boolean);
   const k=+c.src.slice(1);return L.filter(m=>m.g===k).map(m=>m.n)},
- names(c){const A=[...new Set(this.all(c))];return c.drop?A.filter(n=>!c.removed.includes(n)):A},
+ names(c){const A=[...new Set(this.all(c))];if(c.src==='hal')return A.filter(n=>!(n in (c.tm||{})));return c.drop?A.filter(n=>!c.removed.includes(n)):A},
  render(){const c=this.cfg(),el=this.el,esc=ROS.esc,gs=COMP.gs(),A=[...new Set(this.all(c))],N=this.names(c);
-  const src=[['stu','طلاب المجموعات'],['teams','أسماء المجموعات نفسها'],['custom','أسماء أكتبها']],T=c.teams&&c.teams.length?c.teams:gs.map((_,k)=>k);
+  const src=[['hal','قرعة الفرق من الحضور'],['stu','طلاب المجموعات'],['teams','أسماء المجموعات نفسها'],['custom','أسماء أكتبها']],T=c.teams&&c.teams.length?c.teams:gs.map((_,k)=>k);
   let h='<h2>عجلة الأسماء</h2>';let w='<div class="cp-sub sm">ماذا تدير العجلة؟</div><div class="chips">'+src.map(([k,n])=>'<button class="chip'+(c.src===k?' ok':'')+'" data-src="'+k+'">'+esc(n)+'</button>').join('')+'</div>'+(c.src==='stu'?'<div class="cp-sub sm">اختر المجموعات (مجموعة أو أكثر)</div><div class="wh-teams">'+gs.map((g,k)=>'<button class="wh-t'+(T.includes(k)?' on':'')+'" data-team="'+k+'" style="--c:'+GC[k]+'">'+(T.includes(k)?'✓ ':'')+esc(g.replace('مجموعة ',''))+' <small>'+AR(ROS.st().list.filter(m=>m.g===k).length)+'</small></button>').join('')+'</div>':'');
   if(c.src==='custom')w+='<textarea id="wh-in" rows="3" placeholder="اكتب الأسماء: كل اسم في سطر">'+esc(c.custom)+'</textarea>';
+  else if(c.src==='hal'){const L=this.halL(c),H=this.here(c),nT=this.nT(c),tm=c.tm||{};
+   w+='<details class="wh-hal"'+(L.length?'':' open')+'><summary>قائمة طلاب الحلقة ('+AR(L.length)+') — تُحفظ في جوالك فقط</summary><textarea id="wh-hin" rows="6" placeholder="الصق أسماء طلاب الحلقة: كل اسم في سطر">'+esc(c.hal||L.join('\n'))+'</textarea></details>';
+   if(L.length){w+='<div class="cp-sub sm">من حضر اليوم؟ <small>('+AR(H.length)+' من '+AR(L.length)+')</small></div><div class="wh-st">'+L.map(n=>'<button class="wh-s'+(H.includes(n)?' on':'')+'" data-here="'+esc(n)+'">'+(H.includes(n)?'✓ ':'')+esc(n)+'</button>').join('')+'</div><div class="bar"><button class="btn ghost sm" id="wh-all">الكل حاضر</button><button class="btn ghost sm" id="wh-none">لا أحد</button></div>';
+    w+='<div class="cp-sub sm">كم فريقًا؟</div><div class="chips">'+[[2,'فريقان'],[3,'٣ فرق'],[4,'٤ فرق'],[0,'ثنائيات']].map(([k,n])=>'<button class="chip'+(c.tk===k?' ok':'')+'" data-tk="'+k+'">'+n+'</button>').join('')+'</div>';
+    w+='<div class="wh-tm">'+[...Array(nT).keys()].map(k=>{const ms=H.filter(n=>tm[n]===k);return'<div class="wh-tb" style="--c:'+this.COL[k%this.COL.length]+'"><b>'+esc(this.tName(c,k))+'</b>'+(ms.map(n=>'<span>'+esc(n)+'</span>').join('')||'<i>—</i>')+'</div>'}).join('')+'</div>';
+    w+='<div class="bar"><button class="btn ghost sm" id="wh-new">قرعة جديدة</button>'+(nT<=4&&H.length&&H.every(n=>n in tm)?'<button class="btn" id="wh-use">اعتمد الفرق في مسابقة الحلقة</button>':'')+'</div>'}}
   else if(!A.length)w+='<p class="how">لا أسماء هنا بعد. سجّل الطلاب من زر «المتسابقون»، أو اختر «أسماء أكتبها».</p>';
-  w+='<div class="wh-opt"><label><input type="checkbox" id="wh-drop"'+(c.drop?' checked':'')+'> احذف الاسم بعد ظهوره، حتى يأخذ الجميع دورهم</label>'+(c.drop&&(c.removed.length||c.pend)?'<button class="btn ghost sm" id="wh-reset">أعد كل الأسماء ('+AR(c.removed.length+(c.pend?1:0))+')</button>':'')+'</div>';
+  if(c.src!=='hal')w+='<div class="wh-opt"><label><input type="checkbox" id="wh-drop"'+(c.drop?' checked':'')+'> احذف الاسم بعد ظهوره، حتى يأخذ الجميع دورهم</label>'+(c.drop&&(c.removed.length||c.pend)?'<button class="btn ghost sm" id="wh-reset">أعد كل الأسماء ('+AR(c.removed.length+(c.pend?1:0))+')</button>':'')+'</div>';
   h+='<div class="wh-box"><div class="wh-ptr"></div><canvas id="wh-c"></canvas><button class="wh-go" id="wh-go"'+(N.length<1?' disabled':'')+'>أدِر</button></div>';
   h+='<div class="wh-res" id="wh-res">'+(this.win?'<small>وقعت العجلة على</small><b>'+esc(this.win)+'</b>':'<small>'+AR(N.length)+' '+(N.length===1?'اسم':'أسماء')+' في العجلة</small>')+'</div>'+w;
   el.innerHTML=h;
@@ -2741,9 +2753,17 @@ const WHEEL={el:null,ang:0,spinning:false,win:null,
   el.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{c.src=b.dataset.src;c.removed=[];c.pend=null;this.win=null;this.save(c);FX.tick();this.render()});
   if($('wh-in'))$('wh-in').oninput=e=>{c.custom=e.target.value;this.save(c);this.draw()};
   if($('wh-in'))$('wh-in').onchange=()=>this.render();
-  $('wh-drop').onchange=e=>{c.drop=e.target.checked;this.save(c);this.render()};
+  if($('wh-drop'))$('wh-drop').onchange=e=>{c.drop=e.target.checked;this.save(c);this.render()};
+  if($('wh-hin'))$('wh-hin').onchange=e=>{c.hal=e.target.value;c.here=null;c.tm={};this.win=null;this.save(c);this.render()};
+  el.querySelectorAll('[data-here]').forEach(b=>b.onclick=()=>{const n=b.dataset.here;let h=c.here?c.here.slice():this.halL(c).slice();h=h.includes(n)?h.filter(x=>x!==n):h.concat(n);c.here=h;if(!h.includes(n))delete c.tm[n];this.win=null;this.save(c);FX.tick();this.render()});
+  if($('wh-all'))$('wh-all').onclick=()=>{c.here=null;this.save(c);this.render()};
+  if($('wh-none'))$('wh-none').onclick=()=>{c.here=[];c.tm={};this.win=null;this.save(c);this.render()};
+  el.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{c.tk=+b.dataset.tk;c.tm={};this.win=null;this.save(c);FX.tick();this.render()});
+  if($('wh-new'))$('wh-new').onclick=()=>{if(Object.keys(c.tm||{}).length&&!confirm('بدء قرعة جديدة ومسح الفرق الحالية؟'))return;c.tm={};this.win=null;this.save(c);FX.tick();this.render()};
+  if($('wh-use'))$('wh-use').onclick=()=>{const nT=this.nT(c),H=this.here(c),d=ROS.st();COMP.st.k=nT;for(let k=0;k<nT;k++)COMP.st.groups[k]=this.tName(c,k);COMP.st.pts=Array(nT).fill(0);COMP.save();d.list.forEach(m=>{m.g=null});H.forEach(n=>{let m=d.list.find(x=>x.n===n);if(!m){m={id:d.nid++,n,p:0,c:0};d.list.push(m)}m.g=c.tm[n]});ROS.save(d);FX.ok&&FX.ok(null,true);alert('اعتُمدت الفرق في مسابقة الحلقة.')};
   if($('wh-reset'))$('wh-reset').onclick=()=>{c.removed=[];c.pend=null;this.win=null;this.save(c);FX.tick();this.render()};
   $('wh-go').onclick=()=>this.spin();this.draw()},
+ tName(c,k){const tm=c.tm||{},o=c.tord||{};const ms=Object.keys(tm).filter(n=>tm[n]===k).sort((a,b)=>(o[a]||0)-(o[b]||0));return ms.length?'فريق '+ms[0].split(' ')[0]:'الفريق '+AR(k+1)},
  draw(){const cv=$('wh-c');if(!cv)return;const c=this.cfg(),N=this.names(c),box=cv.parentElement,S=Math.min(box.clientWidth||340,460),dpr=window.devicePixelRatio||1;
   cv.width=S*dpr;cv.height=S*dpr;cv.style.width=cv.style.height=S+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);const r=S/2-6,cx=S/2,cy=S/2;
   x.clearRect(0,0,S,S);if(!N.length){x.fillStyle=document.documentElement.dataset.night?'#1D2444':'#EEE';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();return}
@@ -2753,11 +2773,11 @@ const WHEEL={el:null,ang:0,spinning:false,win:null,
    const t=n.replace(/^مجموعة\s+/,''),avail=r-16-58;let fs=Math.max(11,Math.min(24,r*seg*.55));x.font='800 '+fs+'px Alyamama, Beiruti, sans-serif';while(fs>11&&x.measureText(t).width>avail){fs--;x.font='800 '+fs+'px Alyamama, Beiruti, sans-serif'}x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=3;
    let u=t;while(u.length>3&&x.measureText(u).width>avail)u=u.slice(0,-1);if(u!==t)u=u.slice(0,-1)+'…';x.fillText(u,flip?-(r-16):r-16,0);x.restore()});
   x.beginPath();x.arc(cx,cy,r,0,7);x.strokeStyle=document.documentElement.dataset.night?'#F2C14E':'#fff';x.lineWidth=6;x.stroke()},
- spin(){if(this.spinning)return;const c=this.cfg();if(c.pend){if(c.drop)c.removed.push(c.pend);c.pend=null;this.save(c);this.draw()}const N=this.names(c);if(!N.length){this.win=null;this.render();$('wh-res').innerHTML='<small>انتهت الأسماء كلها</small><b>أعد الأسماء لجولة جديدة</b>';return}this.spinning=true;this.win=null;$('wh-go').disabled=true;$('wh-res').innerHTML='<small>تدور…</small>';
+ spin(){if(this.spinning)return;const c=this.cfg();if(c.pend){if(c.drop)c.removed.push(c.pend);c.pend=null;this.save(c);this.draw()}const N=this.names(c);if(!N.length){this.win=null;this.render();$('wh-res').innerHTML=c.src==='hal'?'<small>اكتمل توزيع الحضور</small><b>الفرق جاهزة</b>':'<small>انتهت الأسماء كلها</small><b>أعد الأسماء لجولة جديدة</b>';return}this.spinning=true;this.win=null;$('wh-go').disabled=true;$('wh-res').innerHTML='<small>تدور…</small>';
   const seg=Math.PI*2/N.length,start=this.ang,turns=5+Math.random()*3,target=start+turns*Math.PI*2+Math.random()*Math.PI*2,T=4800,t0=performance.now();let lastI=-1;
   const idx=a=>{const p=((-Math.PI/2-a)%(Math.PI*2)+Math.PI*4)%(Math.PI*2);return Math.floor(p/seg)%N.length};
   const step=now=>{const t=Math.min(1,(now-t0)/T),e=1-Math.pow(1-t,4);this.ang=start+(target-start)*e;this.draw();const i=idx(this.ang);if(i!==lastI){lastI=i;FX.tone(900+(i%3)*80,.03,'triangle',.04)}
-   if(t<1)requestAnimationFrame(step);else{this.spinning=false;const w=N[idx(this.ang)];this.win=w;if(c.drop){c.pend=w;this.save(c)}FX.ok(null,true);try{CEL(w,'وقعت العجلة على')}catch(e){}this.render()}};
+   if(t<1)requestAnimationFrame(step);else{this.spinning=false;const w=N[idx(this.ang)];this.win=w;let lab='وقعت العجلة على';if(c.src==='hal'){c.tm=c.tm||{};c.tord=c.tord||{};const nT=this.nT(c),cnt=[...Array(nT)].map((_,k)=>Object.values(c.tm).filter(v=>v===k).length),t=cnt.indexOf(Math.min(...cnt));c.tm[w]=t;c.tord[w]=Date.now();this.save(c);lab='إلى '+this.tName(c,t)}else if(c.drop){c.pend=w;this.save(c)}FX.ok(null,true);try{CEL(w,lab)}catch(e){}this.render();if(c.src==='hal'&&$('wh-res'))$('wh-res').innerHTML='<small>'+ROS.esc(lab)+'</small><b>'+ROS.esc(w)+'</b>'}};
   requestAnimationFrame(step)}};
 WHEEL.init();
 
