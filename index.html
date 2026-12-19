@@ -2727,7 +2727,7 @@ const WHEEL={el:null,ang:0,spinning:false,win:null,
  open(){location.hash='wheel';show('wheel');this.render();this.el.scrollIntoView({behavior:'smooth',block:'start'})},
  halL(c){const v=(c.hal||'').split(/\n|،|,/).map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean);return [...new Set(v.length?v:ROS.st().list.map(m=>m.n))]},
  here(c){const L=this.halL(c);return c.here?L.filter(n=>c.here.includes(n)):L},
- nT(c){const n=this.here(c).length;return c.tk===0?Math.max(1,Math.ceil(n/2)):c.tk},
+ nT(c){const H=this.here(c),n=H.length,tm=c.tm||{};if(c.tk!==0)return c.tk;const mx=Math.max(-1,...H.filter(x=>x in tm).map(x=>tm[x]));return Math.max(1,Math.floor(n/2),mx+1)},
  all(c){const L=ROS.st().list,K=COMP.K();if(c.src==='hal')return this.here(c);
   if(c.src==='stu'){const T=c.teams&&c.teams.length?c.teams:[...Array(K).keys()];const r=L.filter(m=>T.includes(m.g)).map(m=>m.n);return r.length?r:COMP.gs().filter((_,k)=>T.includes(k))}
   if(c.src==='teams')return COMP.gs().slice();
@@ -2743,7 +2743,7 @@ const WHEEL={el:null,ang:0,spinning:false,win:null,
    if(L.length){w+='<div class="cp-sub sm">من حضر اليوم؟ <small>('+AR(H.length)+' من '+AR(L.length)+')</small></div><div class="wh-st">'+L.map(n=>'<button class="wh-s'+(H.includes(n)?' on':'')+'" data-here="'+esc(n)+'">'+(H.includes(n)?'✓ ':'')+esc(n)+'</button>').join('')+'</div><div class="bar"><button class="btn ghost sm" id="wh-all">الكل حاضر</button><button class="btn ghost sm" id="wh-none">لا أحد</button></div>';
     w+='<div class="cp-sub sm">كم فريقًا؟</div><div class="chips">'+[[2,'فريقان'],[3,'٣ فرق'],[4,'٤ فرق'],[0,'ثنائيات']].map(([k,n])=>'<button class="chip'+(c.tk===k?' ok':'')+'" data-tk="'+k+'">'+n+'</button>').join('')+'</div>';
     w+='<div class="wh-tm">'+[...Array(nT).keys()].map(k=>{const ms=H.filter(n=>tm[n]===k);return'<div class="wh-tb" style="--c:'+this.COL[k%this.COL.length]+'"><b>'+esc(this.tName(c,k))+'</b>'+(ms.map(n=>'<span>'+esc(n)+'</span>').join('')||'<i>—</i>')+'</div>'}).join('')+'</div>';
-    w+='<div class="bar"><button class="btn ghost sm" id="wh-new">قرعة جديدة</button>'+(nT<=4&&H.length&&H.every(n=>n in tm)?'<button class="btn" id="wh-use">اعتمد الفرق في مسابقة الحلقة</button>':'')+'</div>'}}
+    w+='<div class="bar"><button class="btn ghost sm" id="wh-new">قرعة جديدة</button>'+(nT<=4&&H.length&&H.every(n=>n in tm)&&[...Array(nT).keys()].every(k=>H.some(n=>tm[n]===k))?'<button class="btn" id="wh-use">اعتمد الفرق في مسابقة الحلقة</button>':'')+'</div>'+(nT>4&&H.every(n=>n in tm)?'<p class="how">مسابقة الحلقة تتسع لأربعة فرق، فاعتماد الثنائيات فيها متاح حتى ٨ حاضرين.</p>':'')}}
   else if(!A.length)w+='<p class="how">لا أسماء هنا بعد. سجّل الطلاب من زر «المتسابقون»، أو اختر «أسماء أكتبها».</p>';
   if(c.src!=='hal')w+='<div class="wh-opt"><label><input type="checkbox" id="wh-drop"'+(c.drop?' checked':'')+'> احذف الاسم بعد ظهوره، حتى يأخذ الجميع دورهم</label>'+(c.drop&&(c.removed.length||c.pend)?'<button class="btn ghost sm" id="wh-reset">أعد كل الأسماء ('+AR(c.removed.length+(c.pend?1:0))+')</button>':'')+'</div>';
   h+='<div class="wh-box"><div class="wh-ptr"></div><canvas id="wh-c"></canvas><button class="wh-go" id="wh-go"'+(N.length<1?' disabled':'')+'>أدِر</button></div>';
@@ -2760,10 +2760,12 @@ const WHEEL={el:null,ang:0,spinning:false,win:null,
   if($('wh-none'))$('wh-none').onclick=()=>{c.here=[];c.tm={};this.win=null;this.save(c);this.render()};
   el.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{c.tk=+b.dataset.tk;c.tm={};this.win=null;this.save(c);FX.tick();this.render()});
   if($('wh-new'))$('wh-new').onclick=()=>{if(Object.keys(c.tm||{}).length&&!confirm('بدء قرعة جديدة ومسح الفرق الحالية؟'))return;c.tm={};this.win=null;this.save(c);FX.tick();this.render()};
-  if($('wh-use'))$('wh-use').onclick=()=>{const nT=this.nT(c),H=this.here(c),d=ROS.st();COMP.st.k=nT;for(let k=0;k<nT;k++)COMP.st.groups[k]=this.tName(c,k);COMP.st.pts=Array(nT).fill(0);COMP.save();d.list.forEach(m=>{m.g=null});H.forEach(n=>{let m=d.list.find(x=>x.n===n);if(!m){m={id:d.nid++,n,p:0,c:0};d.list.push(m)}m.g=c.tm[n]});ROS.save(d);FX.ok&&FX.ok(null,true);alert('اعتُمدت الفرق في مسابقة الحلقة.')};
+  if($('wh-use'))$('wh-use').onclick=()=>{if(!confirm(COMP.st.active?'توجد مسابقة جارية الآن، واعتماد الفرق سيُنهي نقاطها. متابعة؟':'ستحلّ هذه الفرق محلّ فرق المسابقة الحالية، ويُصفَّر عدّاد نقاطها. متابعة؟'))return;const nT=this.nT(c),H=this.here(c),d=ROS.st();COMP.st.active=false;COMP.st.k=nT;for(let k=0;k<nT;k++)COMP.st.groups[k]=this.tName(c,k);COMP.st.pts=Array(nT).fill(0);COMP.save();d.list.forEach(m=>{m.g=null});H.forEach(n=>{let m=d.list.find(x=>x.n===n);if(!m){m={id:d.nid++,n,p:0,c:0};d.list.push(m)}m.g=c.tm[n]});ROS.save(d);FX.ok&&FX.ok(null,true);alert('اعتُمدت الفرق في مسابقة الحلقة.')};
   if($('wh-reset'))$('wh-reset').onclick=()=>{c.removed=[];c.pend=null;this.win=null;this.save(c);FX.tick();this.render()};
   $('wh-go').onclick=()=>this.spin();this.draw()},
- tName(c,k){const tm=c.tm||{},o=c.tord||{};const ms=Object.keys(tm).filter(n=>tm[n]===k).sort((a,b)=>(o[a]||0)-(o[b]||0));return ms.length?'فريق '+ms[0].split(' ')[0]:'الفريق '+AR(k+1)},
+ lead(c,k){const tm=c.tm||{},o=c.tord||{};return Object.keys(tm).filter(n=>tm[n]===k).sort((a,b)=>(o[a]||0)-(o[b]||0))[0]},
+ fn(n,w){const p=n.split(' ');let i=/^(عبد|عبيد|أبو|ابو|أبا)$/.test(p[0])&&p[1]?2:1;return p.slice(0,i+(w?1:0)).join(' ')},
+ tName(c,k){const l=this.lead(c,k);if(!l)return'الفريق '+AR(k+1);const n=this.nT(c),f=this.fn(l);const dup=[...Array(n).keys()].some(j=>j!==k&&(x=>x&&this.fn(x)===f)(this.lead(c,j)));return'فريق '+(dup?this.fn(l,1):f)},
  draw(){const cv=$('wh-c');if(!cv)return;const c=this.cfg(),N=this.names(c),box=cv.parentElement,S=Math.min(box.clientWidth||340,460),dpr=window.devicePixelRatio||1;
   cv.width=S*dpr;cv.height=S*dpr;cv.style.width=cv.style.height=S+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);const r=S/2-6,cx=S/2,cy=S/2;
   x.clearRect(0,0,S,S);if(!N.length){x.fillStyle=document.documentElement.dataset.night?'#1D2444':'#EEE';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();return}
