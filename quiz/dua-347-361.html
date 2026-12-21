@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F5E45">
+<title>اختبار: كتاب الدعاء</title>
+<style>
+:root{--g:#1F5E45;--g2:#2E7A5B;--bg:#F4F2EC;--card:#FFFFFF;--ink:#1D2520;--muted:#5E6A62;--line:#DCE3DC;--ok:#1F7A4D;--okbg:#E4F3EA;--bad:#B23A2E;--badbg:#FBE9E6;--gold:#B0862E}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1512;--card:#17201B;--ink:#ECEFE9;--muted:#A4B0A7;--line:#2A3630;--ok:#6FCB98;--okbg:#173225;--bad:#F08A7A;--badbg:#3A1E1A;--g2:#6FBF8E}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic","Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.75;padding:16px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+main{max-width:720px;margin:0 auto}
+header{background:var(--g);color:#fff;border-radius:20px;padding:22px 18px;text-align:center}
+header h1{margin:0;font-size:30px;line-height:1.3}
+header p{margin:6px 0 0;opacity:.9;font-size:15px}
+.bar{display:flex;align-items:center;gap:10px;margin:14px 0}
+.bar .track{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar .track i{display:block;height:100%;width:0;background:var(--g2);transition:width .3s}
+.bar b{font-size:15px;color:var(--muted);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.start label{display:block;font-weight:700;margin-bottom:8px}
+input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:19px;border:0;border-radius:14px;padding:14px;margin-top:14px;background:var(--g);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--g2);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.qn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;font-size:16px;margin-left:8px;flex:none}
+.qh{display:flex;align-items:flex-start;font-weight:700;font-size:19px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:right;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt span.l{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--g2);color:var(--g2);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok span.l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad span.l{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:var(--ink);border-right:4px solid var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--ink);border-right:4px solid var(--bad)}
+.fb b{display:block;margin-bottom:4px}
+.fb small{color:var(--muted)}
+.res{text-align:center}
+.res .big{font-size:58px;font-weight:800;color:var(--g2);line-height:1.2}
+.res .msg{font-size:20px;font-weight:700;margin-top:6px}
+.rev{margin-top:12px;display:grid;gap:8px;text-align:right}
+.rev div{padding:10px 12px;border-radius:12px;font-size:15px;border:1px solid var(--line)}
+.rev .y{background:var(--okbg)}.rev .n{background:var(--badbg)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <h1>اختبار: كتاب الدعاء</h1>
+  <p>من «المنهل الجاري» – الجزء الرابع · الصفحات ٣٤٧–٣٦١ · مستوى: متوسط</p>
+ </header>
+ <div id="app"></div>
+ <footer>عشرة أسئلة · الدرجة من ١٠</footer>
+</main>
+<script>
+const Q=[
+{
+"q": "ذكر الخطابي وجوهًا لمعنى «الإحصاء» في قوله ﷺ: (لا يحفظها أحد إلا دخل الجنة)، وفي رواية: (من أحصاها). أيّ مما يلي ليس منها؟",
+"o": [
+"أن يعدّها حتى يستوفيها",
+"الإطاقة: القيام بحقها والعمل بمقتضاها",
+"الإحاطة بمعانيها",
+"كتابتها وتعليقها في البيوت"
+],
+"a": 3,
+"e": "ذكر الخطابي ثلاثة وجوه: أن يعدّها حتى يستوفيها، والإطاقة بالقيام بحقها والعمل بمقتضاها، والإحاطة بمعانيها.",
+"p": "٣٤٧"
+},
+{
+"q": "قال أبو الحسن القابسي: أسماء الله ﷻ وصفاته لا تُعلم إلا…",
+"o": [
+"بالتوقيف من الكتاب أو السنة أو الإجماع، ولا يدخل فيها القياس",
+"بالقياس على أسماء المخلوقين",
+"بما استحسنه أهل العلم",
+"باللغة العربية وحدها"
+],
+"a": 0,
+"e": "أسماء الله وصفاته لا تُعلم إلا بالتوقيف من الكتاب أو السنة أو الإجماع، ولا يدخل فيها القياس.",
+"p": "٣٤٨"
+},
+{
+"q": "ما الذي ذهب إليه الجمهور في قوله ﷺ: (لله تسعة وتسعون اسمًا)؟",
+"o": [
+"أن أسماء الله محصورة في تسعة وتسعين لا تزيد",
+"ليس فيه حصر لأسماء الله، والمراد الإخبار عن دخول الجنة بإحصاء هذه الأسماء",
+"أن العدد للمبالغة في الكثرة فقط",
+"أن هذه الأسماء لا يعرفها إلا الأنبياء"
+],
+"a": 1,
+"e": "ذهب الجمهور إلى أنه ليس في الحديث حصر لأسماء الله تعالى، والمراد الإخبار عن دخول الجنة بإحصائها، ونقل النووي اتفاق العلماء عليه، ويؤيده حديث: «أسألك بكل اسم هو لك…».",
+"p": "٣٤٩"
+},
+{
+"q": "اختلفت الرواية في موضع قوله ﷺ: (اللهم اغفر لي ما قدمت وما أخرت): هل كان قبل السلام أو بعده؟ فكيف جُمع بين الروايتين؟",
+"o": [
+"بأنه كان يقوله في صلاة الليل خاصة",
+"بترجيح رواية ما بعد السلام",
+"بحمل رواية (إذا سلّم) على إرادة السلام؛ لأن مخرج الطريقين واحد",
+"بأنه قاله مرة واحدة في حياته"
+],
+"a": 2,
+"e": "يُجمع بينهما بحمل الرواية الثانية على إرادة السلام؛ لأن مخرج الطريقين واحد.",
+"p": "٣٥٠"
+},
+{
+"q": "لماذا كان النبي ﷺ يستغفر وقد غفر الله له ما تقدم من ذنبه وما تأخر؟ قال القاضي عياض: يحتمل أن يكون ذلك…",
+"o": [
+"لأنه وقع منه ذنب كبير",
+"على سبيل التواضع والاستكانة والخضوع والشكر لربه لما علم أنه قد غُفر له",
+"لأنه لم يعلم أنه مغفور له",
+"لأن الدعاء لا يصح إلا بالاستغفار"
+],
+"a": 1,
+"e": "قال عياض: قال ذلك على سبيل التواضع والاستكانة والخضوع والشكر لربه لمّا علم أنه قد غُفر له.",
+"p": "٣٥١"
+},
+{
+"q": "قال القاضي عياض: إنما كان النبي ﷺ يُكثر الدعاء بقوله: «ربنا آتنا في الدنيا حسنة…»…",
+"o": [
+"لجمعها معاني الدعاء كله من أمر الدنيا والآخرة",
+"لأنها أقصر الأدعية",
+"لأنه أُمر بها في الصلاة خاصة",
+"لأنها دعاء الأنبياء جميعًا"
+],
+"a": 0,
+"e": "إنما كان يكثر الدعاء بهذه الآية لجمعها معاني الدعاء كله من أمر الدنيا والآخرة.",
+"p": "٣٥٢"
+},
+{
+"q": "في حديث الثلاثة أصحاب الغار قال كل واحد منهم: (فإن كنتَ تعلم…)، وفيه إشكال؛ لأن المؤمن يعلم قطعًا أن الله يعلم ذلك. فبماذا أُجيب؟",
+"o": [
+"بأنه شكّ في علم الله تعالى",
+"بأنه قالها على سبيل اليمين",
+"بأنه لم يكن يعرف صفات الله",
+"بأنه تردّد في عمله: هل له اعتبار عند الله أم لا؟ فكأنه قال: إن كان عملي مقبولًا فأجب دعائي"
+],
+"a": 3,
+"e": "أُجيب بأنه تردّد في عمله ذلك: هل له اعتبار عند الله أم لا؟ وكأنه قال: إن كان عملي ذلك مقبولًا فأجب دعائي.",
+"p": "٣٥٥"
+},
+{
+"q": "استُدلّ بحديث أصحاب الغار (قصة الأجير وفَرَق الأرز) على جواز مسألة مال إليها البخاري، هي:",
+"o": [
+"بيع الدَّين بالدَّين",
+"الإجارة بلا أجر معلوم",
+"بيع الفضولي",
+"تأخير الزكاة"
+],
+"a": 2,
+"e": "استُدلّ به على جواز بيع الفضولي، ومال البخاري فيها إلى الجواز، وبوّب له: «باب إذا اشترى شيئًا لغيره بغير إذنه فرضي».",
+"p": "٣٥٧"
+},
+{
+"q": "في دعاء الكرب: (لا إله إلا الله العظيم الحليم). ما معنى «الحليم» كما قال العلماء؟",
+"o": [
+"الذي يؤخر العقوبة مع القدرة",
+"الذي لا شيء يعظم عليه",
+"المعطي فضلًا",
+"الذي يعلم السر وأخفى"
+],
+"a": 0,
+"e": "قال العلماء: الحليم الذي يؤخر العقوبة مع القدرة، والعظيم الذي لا شيء يعظم عليه، والكريم المعطي فضلًا.",
+"p": "٣٥٨"
+},
+{
+"q": "قوله ﷺ: (يستجاب لأحدكم ما لم يعجل، يقول: دعوت فلم يستجب لي). ما المعنى الذي ذكره ابن بطال؟",
+"o": [
+"أن يدعو بإثم أو قطيعة رحم",
+"أن يسأم فيترك الدعاء، فيكون كالمانّ بدعائه، أو كأنه أتى من الدعاء ما يستحق به الإجابة",
+"أن يرفع صوته بالدعاء",
+"أن يدعو في غير الأوقات الفاضلة"
+],
+"a": 1,
+"e": "قال ابن بطال: المعنى أنه يسأم فيترك الدعاء، فيكون كالمانّ بدعائه، أو أنه أتى من الدعاء ما يستحق به الإجابة، فيصير كالمبخِّل للرب الكريم.",
+"p": "٣٦٠"
+}
+];
+const L=["أ","ب","ج","د"],AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const app=document.getElementById("app");
+let name="",i=0,score=0,picks=[];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function start(){
+ app.innerHTML='<div class="card start"><label for="nm">الاسم</label><input id="nm" autocomplete="name" placeholder="اكتب اسمك"><button class="btn" id="go">ابدأ الاختبار</button></div>';
+ const nm=document.getElementById("nm");
+ document.getElementById("go").onclick=()=>{name=nm.value.trim();i=0;score=0;picks=[];ask()};
+ nm.onkeydown=e=>{if(e.key==="Enter")document.getElementById("go").click()};
+}
+function ask(){
+ const x=Q[i];
+ app.innerHTML='<div class="bar"><div class="track"><i style="width:'+(i/Q.length*100)+'%"></i></div><b>السؤال '+AR(i+1)+' من '+AR(Q.length)+'</b></div>'+
+  '<div class="card"><div class="qh"><span class="qn">'+AR(i+1)+'</span><span>'+esc(x.q)+'</span></div>'+
+  '<div class="opts">'+x.o.map((t,k)=>'<button class="opt" data-k="'+k+'"><span class="l">'+L[k]+'</span><span>'+esc(t)+'</span></button>').join("")+'</div>'+
+  '<div class="fb" id="fb"></div><button class="btn" id="nx" disabled>'+(i<Q.length-1?'السؤال التالي':'عرض النتيجة')+'</button></div>';
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+ document.getElementById("nx").onclick=()=>{i++;i<Q.length?ask():result()};
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function choose(k){
+ const x=Q[i],ok=k===x.a,bs=app.querySelectorAll(".opt");
+ bs.forEach((b,j)=>{b.disabled=true;if(j===x.a)b.classList.add("ok");else if(j===k)b.classList.add("bad")});
+ if(ok)score++;picks[i]=k;
+ const fb=document.getElementById("fb");
+ fb.className="fb show "+(ok?"ok":"bad");
+ fb.innerHTML='<b>'+(ok?'إجابة صحيحة ✔':'الإجابة الصحيحة: ('+L[x.a]+')')+'</b>'+esc(x.e)+'<br><small>الصفحة '+x.p+'</small>';
+ document.getElementById("nx").disabled=false;
+}
+function result(){
+ const pct=score/Q.length,msg=pct===1?'ممتاز! أحسنت، بارك الله فيك':pct>=.8?'أحسنت، نتيجة عالية':pct>=.6?'جيد، راجع الأسئلة التي أخطأت فيها':'تحتاج إلى مراجعة الصفحات مرة أخرى';
+ app.innerHTML='<div class="card res">'+(name?'<div>'+esc(name)+'</div>':'')+'<div class="big">'+AR(score)+' / '+AR(Q.length)+'</div><div class="msg">'+msg+'</div>'+
+  '<div class="rev">'+Q.map((x,j)=>{const y=picks[j]===x.a;return '<div class="'+(y?'y':'n')+'">'+AR(j+1)+'. '+(y?'✔ ':'✘ ')+'الإجابة: ('+L[x.a]+') '+esc(x.o[x.a])+(y?'':' — اخترت ('+L[picks[j]]+')')+'</div>'}).join("")+'</div>'+
+  '<button class="btn" id="again">أعد الاختبار</button></div>';
+ document.getElementById("again").onclick=start;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+start();
+</script>
+</body>
+</html>
