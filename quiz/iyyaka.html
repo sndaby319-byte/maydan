@@ -160,6 +160,19 @@ const Q=[
 const L=["أ","ب","ج","د"],AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const app=document.getElementById("app");
 let name="",i=0,score=0,picks=[];const KEY="iyyaka-quiz-v1";
+const PUB={"kty":"EC","crv":"P-256","x":"Qm1K4eZ3URkFEE0hFUotwOBYQ1Jed_Us9S2J0YVztPA","y":"it-Nn31FKlibDTevTqhueMFehjUAa_DjGw0xszJJ7wA"},TOPIC="mdn-26b13370d9870a083beb062b",NT="https://ntfy.sh/"+TOPIC;
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function seal(obj){const e=await crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveKey"]);
+ const pk=await crypto.subtle.importKey("jwk",PUB,{name:"ECDH",namedCurve:"P-256"},false,[]);
+ const k=await crypto.subtle.deriveKey({name:"ECDH",public:pk},e.privateKey,{name:"AES-GCM",length:256},false,["encrypt"]);
+ const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(JSON.stringify(obj)));
+ return "Q1."+b64(await crypto.subtle.exportKey("raw",e.publicKey))+"."+b64(iv)+"."+b64(ct)}
+async function openMsg(m,pri){const p=m.split(".");if(p[0]!=="Q1")return null;
+ const ep=await crypto.subtle.importKey("raw",ub64(p[1]),{name:"ECDH",namedCurve:"P-256"},false,[]);
+ const k=await crypto.subtle.deriveKey({name:"ECDH",public:ep},pri,{name:"AES-GCM",length:256},false,["decrypt"]);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(p[2])},k,ub64(p[3]))))}
+async function sendResult(d){const m=await seal({n:d.n,s:d.s,m:Q.map((x,j)=>d.p[j]===x.a?1:0).join(""),t:Date.now()});
+ const r=await fetch(NT,{method:"POST",body:m,headers:{"Cache":"yes"}});if(!r.ok)throw 0}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function code(t){let h=5381;for(const c of t)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().slice(-5)}
 function report(d){
@@ -168,13 +181,17 @@ function report(d){
  return 'https://wa.me/?text='+encodeURIComponent(body);
 }
 function done(d){
- app.innerHTML='<div class="card res"><div class="nm">'+esc(d.n)+'</div><div class="msg">تم تسليم إجاباتك، بارك الله فيك</div><p class="lead">اضغط الزر وأرسل الرسالة إلى الأستاذ في الخاص كما هي دون تعديل، فهي تحمل نتيجتك ورمز التحقق.</p><a class="btn" style="text-decoration:none;text-align:center" id="wa" target="_blank" rel="noopener" href="'+report(d)+'">أرسل إجاباتك للأستاذ عبر واتساب</a><p class="lead" style="margin-top:14px;font-size:.9em">الاختبار يُؤدّى مرة واحدة فقط.</p></div>';
+ app.innerHTML='<div class="card res"><div class="nm">'+esc(d.n)+'</div><div class="msg" id="st">جارٍ تسليم إجاباتك…</div><p class="lead">الاختبار يُؤدّى مرة واحدة فقط.</p><div id="fbk"></div></div>';
+ const st=document.getElementById("st");
+ if(d.sent){st.textContent="تم تسليم إجاباتك، بارك الله فيك";return}
+ sendResult(d).then(()=>{d.sent=1;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}st.textContent="تم تسليم إجاباتك، بارك الله فيك"})
+ .catch(()=>{st.textContent="تعذّر الإرسال التلقائي";document.getElementById("fbk").innerHTML='<p class="lead">تأكد من اتصالك بالإنترنت ثم أعد فتح الرابط، أو أرسل إجاباتك للأستاذ:</p><a class="btn" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="'+report(d)+'">أرسلها عبر واتساب</a>'});
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function start(){
  let prev=null;try{prev=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(prev&&prev.n){done(prev);return}
- app.innerHTML='<div class="card start"><h2>أهلًا بك</h2><p class="lead">اقرأ كل سؤال بتمعّن قبل أن تختار. لا يمكنك تغيير الإجابة بعد الانتقال، والاختبار يُؤدّى مرة واحدة فقط، وتصل النتيجة إلى الأستاذ.</p><div class="chips"><span>٧ أسئلة</span><span>مرة واحدة</span><span>النتيجة للأستاذ</span></div><label for="nm">الاسم الثلاثي</label><input id="nm" autocomplete="name" placeholder="اكتب اسمك الثلاثي"><button class="btn" id="go">ابدأ الاختبار</button></div>';
+ app.innerHTML='<div class="card start"><h2>أهلًا بك</h2><p class="lead">اقرأ كل سؤال بتمعّن قبل أن تختار. لا يمكنك تغيير الإجابة بعد الانتقال، والاختبار يُؤدّى مرة واحدة فقط، وتصل النتيجة إلى الأستاذ تلقائيًّا.</p><div class="chips"><span>٧ أسئلة</span><span>مرة واحدة</span><span>النتيجة للأستاذ</span></div><label for="nm">الاسم الثلاثي</label><input id="nm" autocomplete="name" placeholder="اكتب اسمك الثلاثي"><button class="btn" id="go">ابدأ الاختبار</button></div>';
  const nm=document.getElementById("nm");
  document.getElementById("go").onclick=()=>{name=nm.value.trim();if(name.split(/\s+/).length<2){nm.focus();nm.style.borderColor="#9A3B2E";nm.placeholder="الاسم مطلوب";return}
   i=0;score=0;picks=[];try{localStorage.setItem(KEY+"-started",name)}catch(e){}ask()};
@@ -222,7 +239,21 @@ function ranker(){
   let rank=0,last=null;
   document.getElementById("out").innerHTML=rows.length?'<table style="width:100%;border-collapse:collapse;font-size:17px">'+'<tr style="background:#0B5A3C;color:#fff"><th style="padding:8px">#</th><th>الاسم</th><th>الدرجة</th><th>ملاحظة</th></tr>'+rows.map((r,j)=>{if(r.ok&&r.s!==last){rank=j+1;last=r.s}return '<tr style="border-bottom:1px solid #E5DCC8;'+(r.ok?'':'color:#9A3B2E')+'"><td style="padding:8px;text-align:center">'+(r.ok?AR(rank):'—')+'</td><td>'+esc(r.n)+'</td><td style="text-align:center">'+AR(r.s)+' / '+AR(Q.length)+'</td><td style="font-size:14px">'+(r.ok?'':'رسالة معدَّلة')+(r.dup?' أرسل أكثر من مرة':'')+'</td></tr>'}).join('')+'</table><p class="lead" style="margin-top:10px">عدد الطلاب: '+AR(rows.length)+'</p>':'<p class="lead">لم أجد رسائل نتائج في النص.</p>'};
 }
-location.hash==="#results"?ranker():location.hash==="#check"?checker():start();
+async function board(h){
+ app.innerHTML='<div class="card start"><h2>نتائج الطلاب</h2><div id="out" class="lead">جارٍ التحميل…</div><button class="btn ghost" id="rf">تحديث</button></div>';
+ const [x,y,d]=h.split(".");const pri=await crypto.subtle.importKey("jwk",{kty:"EC",crv:"P-256",x,y,d},{name:"ECDH",namedCurve:"P-256"},false,["deriveKey"]);
+ const load=async()=>{const out=document.getElementById("out");let lines=[];
+  try{const r=await fetch(NT+"/json?poll=1&since=all");if(r.ok)for(const l of (await r.text()).split("\n")){try{const j=JSON.parse(l);if(j.event==="message")lines.push(j.message)}catch(e){}}}catch(e){}
+  let keep=[];try{keep=JSON.parse(localStorage.getItem("iyyaka-board")||"[]")}catch(e){}
+  lines=[...new Set(keep.concat(lines.filter(m=>m&&m.startsWith("Q1."))))];try{localStorage.setItem("iyyaka-board",JSON.stringify(lines))}catch(e){}
+  const seen={},rows=[];
+  for(const m of lines){if(!m||!m.startsWith("Q1."))continue;let o=null;try{o=await openMsg(m.trim(),pri)}catch(e){}
+   if(!o||!o.n)continue;const k=o.n.replace(/\s+/g," ").trim();if(seen[k]){if(o.t<seen[k].t)Object.assign(seen[k],o);continue}seen[k]=o;rows.push(o)}
+  rows.sort((a,b)=>b.s-a.s||a.t-b.t);
+  out.innerHTML=rows.length?'<div style="font-size:19px;line-height:2.1;text-align:right">'+rows.map((o,i)=>'<div style="border-bottom:1px solid #E5DCC8;display:flex;justify-content:space-between"><span>'+AR(i+1)+'. '+esc(o.n)+'</span><b>'+AR(o.s)+' من '+AR(Q.length)+'</b></div>').join("")+'</div><p style="margin-top:10px">عدد الطلاب: '+AR(rows.length)+'</p>':'لم يُسلّم أحد بعد.'};
+ document.getElementById("rf").onclick=load;load();
+}
+location.hash.startsWith("#r=")?board(location.hash.slice(3)):location.hash==="#results"?ranker():location.hash==="#check"?checker():start();
 </script>
 </body>
 </html>
