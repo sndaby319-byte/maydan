@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B5A3C">
+<title>اختبار: إياك نعبد وإياك نستعين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alyamama:wght@500..900&family=Beiruti:wght@400..800&family=Firjar:wght@500..800&display=swap" rel="stylesheet">
+<style>:root{--em:#0B5A3C;--em2:#0E6B48;--emd:#073F2A;--gold:#D9A834;--gold2:#C98F0F;--cream:#F0EEE9;--ivory:#FFFDF8;--ink:#1B2620;--muted:#6B7268;--line:#E6DFCF;--ok:#13804F;--okbg:#E7F5EC;--bad:#C0392B;--badbg:#FCECE9}
+*{box-sizing:border-box}html{color-scheme:light}html,body{margin:0}
+body{background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C98F0F' stroke-opacity='.13' stroke-width='1.2'%3E%3Cpath d='M36 14l6.5 15.5L58 36l-15.5 6.5L36 58l-6.5-15.5L14 36l15.5-6.5z'/%3E%3Crect x='24' y='24' width='24' height='24' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font-family:"Beiruti",system-ui,sans-serif;font-size:18px;line-height:1.75;padding:16px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left));min-height:100vh}
+main{max-width:680px;margin:0 auto}
+header{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 85% -10%,#13875A 0,var(--em) 45%,var(--emd) 100%);color:#fff;border-radius:26px;padding:26px 20px 24px;text-align:center;box-shadow:0 14px 34px -16px rgba(7,63,42,.65)}
+header:before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,168,52,.45);border-radius:20px;pointer-events:none}
+header:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C98F0F' stroke-opacity='.13' stroke-width='1.2'%3E%3Cpath d='M36 14l6.5 15.5L58 36l-15.5 6.5L36 58l-6.5-15.5L14 36l15.5-6.5z'/%3E%3Crect x='24' y='24' width='24' height='24' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");opacity:.55;mix-blend-mode:screen;pointer-events:none}
+.tag{position:relative;z-index:1;display:inline-block;font-size:13.5px;font-weight:700;color:var(--emd);background:linear-gradient(135deg,#F2D27A,var(--gold));border-radius:99px;padding:3px 14px}
+header h1{position:relative;z-index:1;margin:10px 0 2px;font-family:"Alyamama",serif;font-weight:800;font-size:36px;line-height:1.35}
+header p{position:relative;z-index:1;margin:0;color:#E9DDBB;font-size:15.5px;font-family:"Firjar";font-weight:500}
+.orn{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 0;color:var(--gold)}
+.orn i{height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold))}.orn i:last-child{transform:scaleX(-1)}
+.bar{display:flex;align-items:center;gap:12px;margin:18px 2px 4px}
+.bar .track{flex:1;height:9px;border-radius:99px;background:#E3DCCB;overflow:hidden}
+.bar .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bar b{font-family:"Firjar";font-weight:600;font-size:15px;color:var(--em);white-space:nowrap}
+.card{background:var(--ivory);border:1px solid var(--line);border-radius:24px;padding:20px 18px;margin-top:14px;box-shadow:0 10px 30px -18px rgba(60,45,10,.35);animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.start h2{font-family:"Alyamama";font-size:23px;margin:0 0 4px;color:var(--em)}
+.start .lead{margin:0 0 14px;color:var(--muted);font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chips span{font-size:14.5px;font-weight:600;padding:4px 12px;border-radius:99px;background:#F5EEDB;color:#7A5A12;border:1px solid #EADBB1}
+.start label{display:block;font-weight:700;margin-bottom:6px;color:var(--em)}
+input{width:100%;font:inherit;font-size:18px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,168,52,.18)}
+.btn{display:block;width:100%;font:inherit;font-family:"Alyamama";font-weight:800;font-size:20px;border:0;border-radius:16px;padding:13px;margin-top:16px;background:linear-gradient(135deg,var(--em2),var(--emd));color:#fff;cursor:pointer;box-shadow:0 10px 22px -12px rgba(7,63,42,.8);transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.35;cursor:default;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--em);border:1.5px solid var(--line);box-shadow:none}
+.qn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#F4D98A,var(--gold2));color:var(--emd);font-family:"Firjar";font-weight:700;font-size:19px;margin-left:12px;box-shadow:0 4px 10px -4px rgba(201,143,15,.8)}
+.qh{display:flex;align-items:flex-start;font-weight:700;font-size:19.5px;line-height:1.7}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:center;text-align:right;font:inherit;font-size:17.5px;font-weight:500;line-height:1.6;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .15s,opacity .2s}
+@media (hover:hover){.opt:not(:disabled):hover{border-color:var(--gold);background:#FFFBEF}}.opt:not(:disabled):active{transform:scale(.985)}
+.opt span.l{flex:none;width:32px;height:32px;border-radius:10px;background:#F5EEDB;color:#7A5A12;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;transition:all .2s}
+.opt.ok{border-color:var(--ok);background:var(--okbg);animation:pop .35s}.opt.ok span.l{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg);animation:shake .4s}.opt.bad span.l{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}.opt.dim{opacity:.5}
+@keyframes pop{50%{transform:scale(1.025)}}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.fb{margin-top:14px;padding:14px 16px;border-radius:16px;font-size:16.5px;display:none}
+.fb.show{display:block;animation:rise .35s}
+.fb.ok{background:var(--okbg);border:1px solid #BFE3CD}.fb.bad{background:var(--badbg);border:1px solid #F2C7C0}
+.fb b{display:block;margin-bottom:4px;font-family:"Alyamama";font-size:17.5px}.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--bad)}
+.fb small{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:#7A5A12;background:#F5EEDB;border-radius:99px;padding:2px 12px}
+.res{text-align:center}
+.nm{font-family:"Alyamama";font-size:22px;color:var(--em);margin-bottom:6px}
+.ring{width:170px;height:170px;margin:8px auto 4px;border-radius:50%;background:conic-gradient(var(--gold) 0%,#EDE6D4 0);display:flex;align-items:center;justify-content:center}
+.ring div{width:138px;height:138px;border-radius:50%;background:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-family:"Firjar";font-weight:800;font-size:52px;color:var(--em);line-height:1.1}.ring span{font-size:15px;color:var(--muted)}
+.res .msg{font-family:"Alyamama";font-size:23px;font-weight:800;margin-top:8px;color:var(--emd)}
+.rev{margin-top:16px;display:grid;gap:8px;text-align:right}
+.rev div{padding:10px 14px;border-radius:14px;font-size:15.5px;border:1px solid var(--line);line-height:1.6}
+.rev .y{background:var(--okbg);border-color:#BFE3CD}.rev .n{background:var(--badbg);border-color:#F2C7C0}
+footer{height:8px}
+@media (max-width:420px){header h1{font-size:30px}.qh{font-size:18.5px}.opt{font-size:16.5px}}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <span class="tag">مدارج السالكين · ابن القيم</span>
+  <h1>اختبار: إياك نعبد وإياك نستعين</h1>
+  <p>الكلام على ﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾</p>
+  <div class="orn"><i></i>✦<i></i></div>
+ </header>
+ <div id="app"></div>
+ <footer></footer>
+</main>
+<script>
+const Q=[
+{
+"q": "الاستعانة تجمع أصلين، هما:",
+"o": [
+"المحبة والخضوع",
+"الثقة بالله والاعتماد عليه",
+"الخوف والرجاء",
+"العلم والعمل"
+],
+"a": 1,
+"e": "قال ابن القيم: «والاستعانة تجمع أصلين: الثقة بالله، والاعتماد على الله».",
+"p": "١١٦"
+},
+{
+"q": "التوكل معنًى يلتئم من:",
+"o": [
+"الصبر والرضا",
+"الحب والذل",
+"الثقة والاعتماد",
+"التوبة والاستغفار"
+],
+"a": 2,
+"e": "«والتوكل معنًى يلتئم من الأصلين: من الثقة، والاعتماد».",
+"p": "١١٦"
+},
+{
+"q": "التوكل هو حقيقة:",
+"o": [
+"﴿إِيَّاكَ نَعْبُدُ﴾",
+"﴿إِيَّاكَ نَسْتَعِينُ﴾",
+"﴿اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ﴾",
+"﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾"
+],
+"a": 1,
+"e": "«والتوكل معنًى يلتئم من الأصلين… وهو حقيقة ﴿إِيَّاكَ نَسْتَعِينُ﴾».",
+"p": "١١٦"
+},
+{
+"q": "قُدِّمت العبادة على الاستعانة في الفاتحة:",
+"o": [
+"لأن العبادة أسهل",
+"لأن الاستعانة غير واجبة",
+"لمراعاة السجع",
+"من باب تقديم الغايات على الوسائل"
+],
+"a": 3,
+"e": "«وتقديم العبادة على الاستعانة في الفاتحة من باب تقديم الغايات على الوسائل، إذ العبادة غاية العباد التي خُلقوا لها، والاستعانة وسيلة إليها».",
+"p": "١١٧"
+},
+{
+"q": "صح أم خطأ: قد يعتمد العبد على شخص وهو غير واثق به.",
+"o": [
+"صح",
+"خطأ"
+],
+"a": 0,
+"e": "«وقد يعتمد عليه مع عدم ثقته به، لحاجته إليه ولعدم من يقوم مقامه».",
+"p": "١١٦"
+},
+{
+"q": "صح أم خطأ: الاستعانة غاية العباد التي خُلقوا لها.",
+"o": [
+"صح",
+"خطأ"
+],
+"a": 1,
+"e": "العبادة هي الغاية التي خُلقوا لها، والاستعانة وسيلة إليها.",
+"p": "١١٧"
+},
+{
+"q": "أكمل قول شيخ الإسلام ابن تيمية: «تأمّلت أنفع الدعاء فإذا هو في سؤال الله ...... على ......، ثم رأيته في الفاتحة في ﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾».",
+"o": [
+"الهداية / صراطه",
+"العون / مرضاته",
+"المغفرة / ذنوبه",
+"الثبات / دينه"
+],
+"a": 1,
+"e": "«تأمّلت أنفع الدعاء فإذا هو في سؤال الله العون على مرضاته».",
+"p": "", "s": "مدار المنازل · ص١٨"
+}
+];
+const L=["أ","ب","ج","د"],AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const app=document.getElementById("app");
+let name="",i=0,score=0,picks=[];const KEY="iyyaka-quiz-v1";
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function code(t){let h=5381;for(const c of t)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().slice(-5)}
+function report(d){
+ const lines=Q.map((x,j)=>AR(j+1)+'. '+(d.p[j]===x.a?'✔':'✘'));
+ const body='اختبار: إياك نعبد وإياك نستعين\nالاسم: '+d.n+'\nالدرجة: '+AR(d.s)+' من '+AR(Q.length)+'\n'+lines.join('  ')+'\nرمز التحقق: '+code(d.n+'|'+d.s+'|'+lines.join(''));
+ return 'https://wa.me/?text='+encodeURIComponent(body);
+}
+function done(d){
+ app.innerHTML='<div class="card res"><div class="nm">'+esc(d.n)+'</div><div class="msg">تم تسليم إجاباتك، بارك الله فيك</div><p class="lead">اضغط الزر وأرسل الرسالة إلى الأستاذ في الخاص كما هي دون تعديل، فهي تحمل نتيجتك ورمز التحقق.</p><a class="btn" style="text-decoration:none;text-align:center" id="wa" target="_blank" rel="noopener" href="'+report(d)+'">أرسل إجاباتك للأستاذ عبر واتساب</a><p class="lead" style="margin-top:14px;font-size:.9em">الاختبار يُؤدّى مرة واحدة فقط.</p></div>';
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function start(){
+ let prev=null;try{prev=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(prev&&prev.n){done(prev);return}
+ app.innerHTML='<div class="card start"><h2>أهلًا بك</h2><p class="lead">اقرأ كل سؤال بتمعّن قبل أن تختار. لا يمكنك تغيير الإجابة بعد الانتقال، والاختبار يُؤدّى مرة واحدة فقط، وتصل النتيجة إلى الأستاذ.</p><div class="chips"><span>٧ أسئلة</span><span>مرة واحدة</span><span>النتيجة للأستاذ</span></div><label for="nm">الاسم الثلاثي</label><input id="nm" autocomplete="name" placeholder="اكتب اسمك الثلاثي"><button class="btn" id="go">ابدأ الاختبار</button></div>';
+ const nm=document.getElementById("nm");
+ document.getElementById("go").onclick=()=>{name=nm.value.trim();if(name.split(/\s+/).length<2){nm.focus();nm.style.borderColor="#9A3B2E";nm.placeholder="الاسم مطلوب";return}
+  i=0;score=0;picks=[];try{localStorage.setItem(KEY+"-started",name)}catch(e){}ask()};
+ nm.onkeydown=e=>{if(e.key==="Enter")document.getElementById("go").click()};
+}
+function ask(){
+ const x=Q[i];
+ app.innerHTML='<div class="bar"><div class="track"><i style="width:'+(i/Q.length*100)+'%"></i></div><b>السؤال '+AR(i+1)+' من '+AR(Q.length)+'</b></div>'+
+  '<div class="card"><div class="qh"><span class="qn">'+AR(i+1)+'</span><span>'+esc(x.q)+'</span></div>'+
+  '<div class="opts">'+x.o.map((t,k)=>'<button class="opt" data-k="'+k+'"><span class="l">'+L[k]+'</span><span>'+esc(t)+'</span></button>').join("")+'</div>'+
+  '<button class="btn" id="nx" disabled>'+(i<Q.length-1?'السؤال التالي':'تسليم الإجابات')+'</button></div>';
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+ document.getElementById("nx").onclick=()=>{i++;i<Q.length?ask():result()};
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function choose(k){
+ picks[i]=k;app.querySelectorAll(".opt").forEach((b,j)=>{b.classList.toggle("ok",j===k);b.classList.toggle("dim",j!==k)});
+ document.getElementById("nx").disabled=false;
+}
+function result(){
+ score=Q.reduce((n,x,j)=>n+(picks[j]===x.a?1:0),0);
+ const d={n:name,s:score,p:picks};try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+ done(d);
+}
+function checker(){
+ app.innerHTML='<div class="card start"><h2>التحقق من نتيجة طالب</h2><p class="lead">الصق رسالة الطالب كما وصلتك.</p><textarea id="tx" style="width:100%;min-height:170px;font:inherit;border:1px solid #D9CDBA;border-radius:12px;padding:10px"></textarea><button class="btn" id="ck">تحقّق</button><div class="msg" id="out" style="margin-top:12px"></div></div>';
+ document.getElementById("ck").onclick=()=>{const t=document.getElementById("tx").value;const g=r=>(t.match(r)||[])[1];
+  const n=(g(/الاسم:\s*(.+)/)||'').trim(),sc=g(/الدرجة:\s*([٠-٩0-9]+)/),c=(g(/رمز التحقق:\s*([A-Z0-9]+)/)||'').trim();
+  const ln=t.split('\n').find(l=>/^١\./.test(l.trim()))||'';const marks=ln.trim();
+  const s=String(sc||'').replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  const ok=n&&c&&code(n+'|'+s+'|'+marks.split(/\s{2}/).join(''))===c;
+  const o=document.getElementById("out");o.textContent=ok?'✔ الرسالة سليمة: '+n+' — '+AR(s)+' من '+AR(Q.length):'✘ الرسالة معدَّلة أو ناقصة';o.style.color=ok?'#0B5A3C':'#9A3B2E'};
+}
+(location.hash==="#check")?checker():start();
+</script>
+</body>
+</html>
