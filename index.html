@@ -1623,10 +1623,11 @@ const TEN=[["أبو بكر الصديق", "ما اسم أبي بكر الصدي�
  const SLA=(()=>{const m={};QD.a.forEach((x,k)=>{m[x[0]]=k});return m})();
  const pk=a=>a.length?a[rnd(a.length)]:null;
  const rngI=(c,lo,hi,min,max)=>{const r=[];for(let z=lo;z<=hi;z++){if(c+z>=min&&c+z<=max)r.push(c+z);if(c-z>=min&&c-z<=max)r.push(c-z)}return r};
- function three(ans,near,mid,far,bad){const used=new Set([dk(ans)]);(bad||[]).forEach(b=>used.add(dk(b)));const out=[];
+ function THREE(ans,near,mid,far,bad){const used=new Set([dk(ans)]);(bad||[]).forEach(b=>used.add(dk(b)));const out=[];
   for(const pool of [near,mid,far]){const L=shuffle((pool||[]).filter(Boolean).slice());let got=null;for(const v of L){if(!used.has(dk(v))){got=v;break}}if(got){used.add(dk(got));out.push(got)}}
   return out.length===3?out:null}
- function regrade(o){if(!o||!o.key||o.cur)return o;const key=String(o.key);let ch=null;
+ function regrade(o,d){d=d||2;if(!o||!o.key||(o.cur&&!(o.kind==='word'&&d>=2)))return o;const key=String(o.key);let ch=null;
+  const three=(a,n,m,f,b)=>d>=3?(THREE(a,n,n,n,b)||THREE(a,n,n,m,b)||THREE(a,n,m,m,b)||THREE(a,n,m,f,b)):d===2?(THREE(a,n,m,m,b)||THREE(a,n,m,f,b)):THREE(a,n,m,f,b);
   try{
   if(o.kind==='surah'){const k=+key.slice(1),sn=QD.a[k][0],bad=[...(IDX.su[NK(QD.a[k][4])]||[])].filter(x=>x!==o.ans);
    ch=three(o.ans,rngI(sn,1,2,1,114).map(SN),rngI(sn,4,10,1,114).map(SN),rngI(sn,30,113,1,114).map(SN),bad)}
@@ -1639,11 +1640,11 @@ const TEN=[["أبو بكر الصديق", "ما اسم أبي بكر الصدي�
    ch=three(o.ans,rngI(p,1,1,1,604).map(H),rngI(p,3,7,1,604).map(H),rngI(p,80,603,1,604).filter(x=>x%5===0).map(H))}
   else if(o.kind==='slast'){const sn=+key.slice(1),k=SLA[sn],H=i=>i!=null&&!DUP.has(i)?head(i,5):null;
    ch=three(o.ans,[k-1,k-2].filter(i=>QD.a[i]&&QD.a[i][0]===sn).map(H),rngI(sn,1,2,1,114).map(x=>H(SLA[x])),rngI(sn,30,113,1,114).map(x=>H(SLA[x])))}
-  else if(o.kind==='word'){const n=+key.slice(1),it=QD.w[n],x=QD.a[it[0]],len=it[2].split(' ').length,ok=z=>z!==it&&nrm(z[1])!==nrm(it[1])&&jac(z[2],it[2])<.5;
-   ch=three(it[2],QD.w.filter(z=>ok(z)&&z[3]===it[3]&&Math.abs(z[2].split(' ').length-len)<=1&&Math.abs(QD.a[z[0]][0]-x[0])<=6).map(z=>z[2]),
-    QD.w.filter(z=>ok(z)&&z[3]===it[3]&&Math.abs(QD.a[z[0]][0]-x[0])<=25).map(z=>z[2]),QD.w.filter(z=>ok(z)&&Math.abs(QD.a[z[0]][0]-x[0])>=40).map(z=>z[2]))}
+  else if(o.kind==='word'){const n=+key.slice(1),it=QD.w[n],x=QD.a[it[0]],len=it[2].split(' ').length,f0=nrm(it[2])[0],vb='يتن'.includes(f0),ok=z=>z!==it&&nrm(z[1])!==nrm(it[1])&&jac(z[2],it[2])<.5&&z[2].length>=4&&z[2].length<=it[2].length*2+8&&!/ـ|خبر|مبتدأ|إعراب|ضمير|نعت|مفعول|حرف|بدل/.test(z[2])&&(!vb||nrm(z[2])[0]===f0)&&(vb||!'يتن'.includes(nrm(z[2])[0]));
+   ch=three(it[2],QD.w.filter(z=>ok(z)&&Math.abs(z[0]-it[0])<=12&&QD.a[z[0]][0]===x[0]&&Math.abs(z[2].split(' ').length-len)<=2).map(z=>z[2]),
+    QD.w.filter(z=>ok(z)&&QD.a[z[0]][0]===x[0]&&Math.abs(z[2].split(' ').length-len)<=2).map(z=>z[2]),QD.w.filter(z=>ok(z)&&Math.abs(QD.a[z[0]][0]-x[0])>=40).map(z=>z[2]))}
   }catch(e){ch=null}
-  if(ch){o.ch=ch;o.graded=1}return o}
+  if(ch){o.ch=ch;o.graded=1;o.d=d}return o}
  const QST={d:store.get('qstat')||{},
   jz(o){try{const m=String(o.key).match(/^[a-zA-Z]+(\d+)/);if(!m)return null;const n=+m[1],A=i=>QD.a[i]?QD.a[i][3]:null;
    switch(o.kind){case'next':case'complete':case'end':case'juz':case'surah':case'twin':return A(n);case'word':return A(QD.w[n][0]);case'page':case'pend':return A(PGA[n][0]);case'slast':return A(window._SL[n]);case'asb':{const x=ASB.find(z=>z.i===n);return x?x.j:null}}}catch(e){}return null},
@@ -1659,7 +1660,7 @@ const TEN=[["أبو بكر الصديق", "ما اسم أبي بكر الصدي�
   sum(){const V=Object.values(this.d);return{ans:V.reduce((a,r)=>a+r.n,0),hard:V.filter(r=>this.lvR(r)===3).length,easy:V.filter(r=>this.lvR(r)===1).length}},
   reset(){this.d={};store.set('qstat',{})}};
  window.QST=QST;
- function genG(kind,d){const tg=d||(DF===3?0:DF+1);if(tg===3&&Math.random()<.25){const h=QST.pick(J1,J2,kind);if(h)return h}let o=null,b=null;for(let t=0;t<10;t++){try{o=regrade(gen(kind,d))}catch(e){o=null}if(guard(o)){if(QST.fits(o,tg,t))return o;b=b||o}}return b||o}
+ function genG(kind,d){const tg=d||(DF===3?0:DF+1);if(tg===3&&Math.random()<.25){const h=QST.pick(J1,J2,kind);if(h)return h}let o=null,b=null;for(let t=0;t<10;t++){const dd=d||(DF===3?1+rnd(3):DF+1);try{o=regrade(gen(kind,dd),dd)}catch(e){o=null}if(guard(o)){if(QST.fits(o,tg,t))return o;b=b||o}}return b||o}
  window.QBLK=k=>{BLK.add(k);store.set('qblock',[...BLK])};
 
  function gen(kind,dIn){const d=dIn||(DF===3?1+rnd(3):DF+1),R=RANGE();let o=null;
@@ -1715,6 +1716,8 @@ const TEN=[["أبو بكر الصديق", "ما اسم أبي بكر الصدي�
    const offs=[[5,-6,9,-10,12],[2,-2,3,-3,4],[1,-1,2,-2]][d-1];
    o={kind,key:'j'+k,ask:'في أي جزء من المصحف هذه الآية؟',ayah:promptCut(W(x[4]),16),ans:nm(j),ch:distinct(nm(j),offs.map(z=>j+z).filter(z=>z>=1&&z<=30).map(nm),3),ay:false,refTxt:ref(x),full:x[4]}}
   else if(kind==='word'){let pool=QD.w.map((w,n)=>n).filter(n=>{const a=QD.a[QD.w[n][0]];return WD[n]&&srcs.includes(QD.w[n][3])&&a[3]>=J1&&a[3]<=J2});if(!pool.length)pool=QD.w.map((w,n)=>n).filter(n=>{const a=QD.a[QD.w[n][0]];return WD[n]&&a[3]>=J1&&a[3]<=J2});if(!pool.length)return gen('surah',d);
+   if(!window._WF){const F={};QD.a.forEach(a=>W(a[4]).forEach(t=>{const z=nrm(t);F[z]=(F[z]||0)+1}));window._WF=n=>Math.min(...W(QD.w[n][1]).map(t=>F[nrm(t)]||0))}
+   {const wf=window._WF,lim=d>=3?1:d===2?3:1e9,p2=pool.filter(n=>wf(n)<=lim);if(p2.length>=8)pool=p2;else if(d>=3){const p3=pool.filter(n=>wf(n)<=2);if(p3.length>=8)pool=p3}}
    const n=fresh(pool,n=>'w'+n),it=QD.w[n],x=QD.a[it[0]];let pool2;
    if(d===1)pool2=QD.w;else if(d===2)pool2=QD.w.filter(z=>z[3]===it[3]);else{const len=it[2].split(' ').length;pool2=QD.w.filter(z=>z[3]===it[3]&&z[2].split(' ').length===len&&Math.abs(QD.a[z[0]][0]-x[0])<=15);if(pool2.length<6)pool2=QD.w.filter(z=>z[3]===it[3])}
    o={kind,key:'w'+n,ask:'ما معنى «'+it[1]+'» في قوله تعالى:',ayah:x[4],ans:it[2],ch:WD[n].slice(),cur:1,ay:false,refTxt:'سورة '+SN(x[0])+'، الآية '+AR(x[1])+'. المعنى من «'+SRC[it[3]]+'».'+(it[4]?'<div class="fx">فائدة من «التحرير والتنوير» لابن عاشور: «'+it[4]+'»</div>':'')}}
